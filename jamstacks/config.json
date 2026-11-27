@@ -1,0 +1,19 @@
+{
+  "name": "Bramble & Basalt Landscapes",
+  "description": "A botanical-plate landscaping theme for design-and-build studios: an interactive garden cross-section that maps paving, planting and irrigation to their layers, herbarium-style project plates with before-and-after notes, a filterable water-wise plant palette with specimen tags, guide budgets, office hours with an open-now line and a Jamstacks contact component for site-visit enquiries.",
+  "tech": "next",
+  "type": "landscaping",
+  "style": "botanical",
+  "internal": false,
+  "components": [
+    "support-form"
+  ],
+  "configFile": "site.config.json",
+  "screenshots": {
+    "light": "jamstacks/home-light.jpg",
+    "dark": "jamstacks/home-dark.jpg",
+    "theme": {
+      "strategy": "media"
+    }
+  }
+}

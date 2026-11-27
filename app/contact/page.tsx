@@ -1,33 +1,57 @@
-import type { Metadata } from 'next';
 import { business } from '../../content/business';
+import { SurveyArt } from '../../components/art/field';
 import { CopyEmail } from '../../components/copy-email';
 import { JamstacksSupportForm } from '../../components/jamstacks-support-form';
 import { PageHead } from '../../components/page-head';
-import { absoluteUrl } from '../../lib/paths';
+import { EmailLink, HoursLedger, PhoneLink, StudioAddress, Towns } from '../../components/studio';
+import { pageMetadata } from '../../lib/metadata';
 import { site } from '../../lib/site';
 
-export const metadata: Metadata = { title: 'Contact', description: business.enquiries.introduction,
-  alternates: { canonical: absoluteUrl('/contact/') } };
+export const metadata = pageMetadata('/contact/', business.enquiries.introduction, 'Contact');
 
 export default function ContactPage() {
   const hosted = Boolean(site.jamstacksSite && site.jamstacksEmbedUrl);
   return <>
-    <PageHead eyebrow="Contact" title={business.enquiries.title}><p>{business.enquiries.introduction}</p></PageHead>
-    <div className="wrap grid gap-10 pb-12 md:grid-cols-2">
-      <section aria-label="Enquiry form">
-        {hosted ? <JamstacksSupportForm siteId={site.jamstacksSite} embedUrl={site.jamstacksEmbedUrl} email={business.email} />
-          : <div className="rounded-ui border border-line bg-surface p-6">
-            <h2 className="text-xl font-bold">Write to us directly</h2>
-            <p className="mt-3 text-muted">The enquiry form is not connected. Please use the email address alongside.</p>
-          </div>}
+    <PageHead art={<SurveyArt className="survey-art relative mt-7" />}>
+      <PageHead.Edition>PL. V · <i>Ad Locum</i></PageHead.Edition>
+      <PageHead.Title>{business.enquiries.title}</PageHead.Title>
+      <PageHead.Introduction>{business.enquiries.introduction}</PageHead.Introduction>
+    </PageHead>
+    <div className="wrap section-space grid items-start gap-10 lg:grid-cols-[1.14fr_1fr] xl:gap-18">
+      <section aria-labelledby="next-steps">
+        <h2 className="section-title mb-5" id="next-steps">What happens next</h2>
+        <ol className="contact-steps mb-6">
+          <li>Send us a note about the yard or ask a question about work already underway.</li>
+          <li>We reply within two working days and suggest a time to walk the property.</li>
+          <li>A visit is only arranged once we’ve agreed a time with you.</li>
+        </ol>
+        <div className="paper-plate px-5 py-7 sm:px-9">
+          <h3 className="text-3xl">{hosted ? 'Send an enquiry' : 'Write to the studio'}</h3>
+          <div className="mt-4">
+            {hosted ? <JamstacksSupportForm siteId={site.jamstacksSite} embedUrl={site.jamstacksEmbedUrl} email={business.email} />
+              : <><p className="mb-2 text-muted">Email us with a few details about your yard.</p><EmailLink /></>}
+          </div>
+        </div>
       </section>
-      <aside aria-label="Contact details" className="grid content-start gap-4">
-        <h2 className="text-xl font-bold">Email</h2>
-        <a className="text-link wrap-anywhere" href={`mailto:${business.email}`}>{business.email}</a>
-        <div className="flex flex-wrap items-center gap-3"><CopyEmail email={business.email} /></div>
-        {business.phone ? <p><a className="text-link" href={`tel:${business.phone.replace(/[^\d+]/g, '')}`}>{business.phone}</a></p> : null}
-        <h2 className="mt-3 text-xl font-bold">Useful to include</h2>
-        <ul className="list-disc space-y-2 pl-5 text-muted">{business.enquiries.usefulToInclude.map(tip => <li key={tip}>{tip}</li>)}</ul>
+      <aside aria-label="Field notes and studio information">
+        <div className="paper-plate px-5 py-6 sm:px-8">
+          <h2 className="text-3xl">Field notes to include</h2>
+          <ol className="field-notes mt-4 list-decimal pl-5">
+            {business.enquiries.usefulToInclude.map(tip => <li key={tip} className="pl-1">{tip}</li>)}
+          </ol>
+        </div>
+        <div className="mt-8 border-l border-line pl-5 sm:pl-8">
+          <h2 className="text-4xl">Studio &amp; stone yard</h2>
+          <p className="mt-3"><EmailLink /></p>
+          <p className="mt-1"><PhoneLink /></p>
+          <div className="my-3 flex flex-wrap items-center gap-2"><CopyEmail email={business.email} /></div>
+          <StudioAddress />
+          <h3 className="mt-6 text-2xl">Office hours</h3>
+          <HoursLedger />
+          <div className="drip-rule mt-6" aria-hidden="true" />
+          <h3 className="mb-3 mt-5 text-2xl">Towns we serve</h3>
+          <Towns />
+        </div>
       </aside>
     </div>
   </>;

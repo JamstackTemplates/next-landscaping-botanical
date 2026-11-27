@@ -1,127 +1,110 @@
-# JamstackTemplates Next.js starter
+# Bramble & Basalt Landscapes
 
-The shared starter for Next.js templates in the `JamstackTemplates` organization. Its canonical home is
-`JamstackTemplates/template-next`, alongside the templates generated from it.
-It is not a gallery design or a published demo. Business content is sample content. No application code
-in a website created from this template depends on the starter checkout or the portal repository.
+A static Next.js website for a fictitious Bend, Oregon landscape design-and-build studio.
+The design pairs engraved botanical plates on vellum with cut-away basalt illustrations and a dark
+basalt theme. This checkout builds independently of the Jamstacks starter and portal repositories.
 
-## Build your website
+## Preview and check
 
-Start in the checkout of the repository GitHub created from `JamstackTemplates/template-next`. All
-starter files are already present. Local development requires Node 24 or later and npm.
+Requires Node 24 or later and npm.
 
-To build a new site, fill in `plan/PLAN.md`, then tell the coding agent **`Implement plan/PLAN.md`**.
-In Claude Code, `/write-plan <business description>` drafts the brief for you. For a gallery template,
-pass the table row: `/write-plan next-type-style | Business | Description | Form purpose`.
-After reviewing the finished site, run `/cleanup-plan` or delete `plan/` and `.claude/skills/` by hand
-to remove all initial build instructions.
+```sh
+npm ci
+npm run dev
+npm run check
+npm start -- --port 3000
+```
 
-To preview locally, run `npm ci` and `npm run dev` from the repository root.
+`npm run check` validates content, config, hours and filter behavior, checks types and exports the
+site to `out/`. `npm start` serves that export locally. The five public routes are Home, Projects,
+Services, Plants and Contact. The illustrated error page exports to `404.html`.
 
-## Pages
-
-| Route | Purpose |
-| --- | --- |
-| `/` | Minimal content-driven home page and Organization JSON-LD |
-| `/contact/` | Hosted support form when configured; visible email alternative |
-| `/404.html` | Friendly static error page |
-
-## Make it yours
+## Edit the site
 
 | File | Owns |
 | --- | --- |
-| `content/business.ts` | Shared business name, contact details and starter sample copy |
-| `app/page.tsx`, `app/<route>/page.tsx` | Page composition and editable copy such as headings and calls to action |
-| `content/menu.ts` or `content/services.ts` (add when needed) | Industry-specific typed collections |
-| `site.config.json` | Public name, description, hostname, optional timeZone and Jamstacks integration |
-| `app/tailwind.input.css` | Theme tokens, utility mappings and small shared styles |
-| `components/site-header.tsx`, `site-footer.tsx` | Replaceable navigation and visual shell |
-| `lib/structured-data.ts` | Schema type/properties derived from real content |
-| `app/sitemap.ts` | Public routes; update when adding a page |
+| `app/page.tsx` and `app/<route>/page.tsx` | Page copy, headings, calls to action, composition and metadata |
+| `content/business.ts` | Business name, tagline, introduction, email, phone, street address, towns and enquiry guidance |
+| `content/projects.ts` | Completed project plates and the Home folio |
+| `content/plants.ts` | Specimen tags, plant characteristics and current stock |
+| `content/services.ts` | Service scope, starting prices, durations and Garden Section keys |
+| `content/process.ts` and `content/hours.ts` | Four survey stations and seven local weekdays |
+| `site.config.json` | Provisioner-managed public name, description, domain, time zone and Jamstacks integration |
+| `app/tailwind.input.css` and `components/art/` | Light and dark themes and reusable inline engravings |
+| `lib/structured-data.ts` and `app/sitemap.ts` | Schema and public route inventory |
+| `public/hero-light.webp` and `public/hero-dark.webp` | Home hero plate for each theme (same composition, 1200×896); its paper edge matches the page background so it feathers in |
+| `public/footer-light.webp` and `public/footer-dark.webp` | Planted basalt-wall frieze above the footer for each theme (1584×482); the wall's dark base runs into the basalt band |
+| `public/og.png` | 1200×630 sharing image rendered from the hero and Garden Section |
 
-Edit page copy in the route file, for example `<Hero.Heading>Seasonal flowers</Hero.Heading>`
-in `app/page.tsx` for the Home page. The backing
-component owns the styling and interactions. Use typed fields for data the site needs to look up or
-reuse. For example, change `business.email` to update Contact. Rename in `business.name` and
-`site.config.json.name`. Add a typed core-content file for frequent owner edits: a food menu should use
-the existing sections/items/price/availability model; changes such as sold out, seasonal or a new section
-should be data edits with actionable content tests. Do not add business content to configuration: the
-Jamstacks provisioner replaces that file wholesale, possibly adding `provisioningId`.
+### Add a completed project
 
-## Appearance and optional local-business features
+Copy a row in `content/projects.ts` and give it a new lowercase, hyphenated `id`. That ID becomes its
+link on Projects. Set `title`, `neighborhood` (an empty string is fine), and `town` from the service
+area. Add the relevant service IDs, the yard area in square feet, the duration in whole weeks and
+the completion month in `YYYY-MM` format. Write one sentence each for `before` and `after`. Reference
+three to five existing plant IDs. The plate generates both vignettes from the new item.
 
-The starter uses system fonts, neutral Tailwind v4 tokens and the published `jamstacks` package's
-ThemeProvider, ThemeScript and DarkModeToggle. No font download or font licence file is needed for
-system fonts. Each designed template chooses and documents self-hosted font packages and their licences.
-Utilities live in components; colours originate in CSS tokens with light, automatic-dark and explicit-dark
-values plus `@theme inline` mappings. Keep the hosted form's primary fill dark enough for white text.
-Keyboard focus, reduced motion and print styles are included. The footer credit is yours to keep,
-reword or remove.
+Set `featured: false` to add it to Projects only. To put it in the Home folio, set `featured: true`
+and switch one current featured project to `false` so the folio has three plates. Run
+`npm run check` and preview `/projects/#new-project-id`. To check the Home folio, open `/`.
 
-For a business with visiting hours, add address/directions/hours to typed content, set the IANA `timeZone`
-in site.config.json and use optional `GoogleMap`, `TimeZoneNote` and `OpenBadge` components. GoogleMap
-accepts an address and descriptive title; map helpers need no key. `OpenBadge` accepts seven
-`OpeningHours` records, uses the business zone and refreshes each minute in the browser; static/no-JS
-output is neutral. Same-day intervals only: overnight hours fail validation and need a tested extension
-before use. The baseline home page does not load a map or assert opening hours.
+### Update nursery stock
 
-## Public configuration
+Edit the plant’s `availability` in `content/plants.ts`. Use `in-stock`, `limited`, or
+`next-season`. For example, changing `blanket-flower` to `next-season` produces a **Next season**
+stamp on `/plants/#blanket-flower` after a rebuild. Keep existing plant IDs stable so project links
+continue to point to the plant. The plant fields use inches for `heightIn`, numeric months (1–12)
+for `bloom`, and a boolean `native` for Oregon native status. Leave `bloom` empty for foliage plants.
 
-```json
-{
-  "name": "Business name",
-  "description": "Public description",
-  "domain": "next-business-minimal.jamstacks.net",
-  "timeZone": "America/New_York",
-  "jamstacks": { "siteId": "", "cdnUrl": "https://cdn.jamstacks.net" }
-}
-```
+### Update spring guide budgets
 
-The starter itself leaves domain/timeZone unset. Gallery templates use their folder name plus
-`.jamstacks.net`; customers replace the demo domain with their own. Do not invent canonical URLs when
-the deployed address is unknown.
+In `content/services.ts`, set the service’s `guideFromUsd` to a positive whole-dollar amount,
+such as `1800`. `guideUnit` supplies its unit (for example `per design`), and `typicalWeeks`
+is a minimum and maximum. The Services index and interactive Garden Section share the same
+formatted **Guide from** figure. Run `npm run check`, then view the service anchor on Services
+and select the corresponding layer.
+
+### Update shared details
+
+Use `content/business.ts` for contact details and towns, and update both `business.name` and
+`site.config.json.name` when renaming the business. The schematic town positions are in `components/art/field.tsx`.
+Change the weekly `opens` and `closes` values in `content/hours.ts` using local 24-hour times.
+Closed days omit both values. Hours apply to the phone and yard, with same-day intervals.
+The open-now line starts in the browser and refreshes once a minute in the configured time zone.
+
+The site self-hosts Sorts Mill Goudy roman and italic, Proza Libre 400–600, and upright Victor Mono
+via npm. Each package includes its SIL Open Font License 1.1 in `node_modules`. The site also
+supports automatic and explicit appearance, reduced motion, and a print layout with link URLs.
+
+## Public configuration and Contact
+
+`site.config.json` keeps the provisioner’s shape. Set the real domain and IANA time zone when
+adapting the demo. The provisioner can supply `jamstacks.siteId`, `jamstacks.cdnUrl` and
+`provisioningId`. Store public build values only.
 
 | Environment variable | Public build-time meaning |
 | --- | --- |
-| `JAMSTACKS_SITE` | Website ID; blank retains file default, absent ID gives email fallback |
-| `NEXT_PUBLIC_JAMSTACKS_CDN_URL` | CDN asset base; default `https://cdn.jamstacks.net` |
-| `NEXT_PUBLIC_SITE_DOMAIN` | Hostname overriding config domain |
-| `SITE_TIME_ZONE` | IANA zone overriding config timeZone |
-| `PAGES_BASE_PATH` | Project path such as `/preview`; blank for custom domain/root |
-| `PAGES_BASE_URL` | Actual Pages origin and path; takes precedence for canonical URLs |
-| `JAMSTACKS_ALLOW_LOCAL_CDN` | Explicit localhost-only testing opt-in; disallowed in Actions |
+| `JAMSTACKS_SITE` | Website ID. Blank retains the file default |
+| `NEXT_PUBLIC_JAMSTACKS_CDN_URL` | CDN asset base |
+| `NEXT_PUBLIC_SITE_DOMAIN` | Domain override |
+| `SITE_TIME_ZONE` | IANA time zone override |
+| `PAGES_BASE_PATH` | Project path, such as `/preview` |
+| `PAGES_BASE_URL` | Pages origin and path for canonical URLs |
+| `JAMSTACKS_ALLOW_LOCAL_CDN` | Localhost opt-in for local embed development |
 
-Copy .env.example to .env.local for Next.js local work. All listed values are public. Never add tokens,
-SMTP credentials or publishing keys. Newer dependencies should stay within reviewed majors; update
-package.json and package-lock.json together, then run the full checks.
+Contact always shows the public email and phone. With a site ID, Contact renders the
+`<jamstacks-support-form>` host and one site bootstrap. The hosted runtime owns its name, email
+and message fields, validation, submission and delivery feedback. With a blank site ID,
+Contact shows an email enquiry plate. Links entering or leaving Contact load the full
+document so the runtime can discover the host on each visit.
 
-## Contact contract
-
-The real `<jamstacks-support-form>` host and one `{cdn}/sites/{siteId}/embed.js` bootstrap appear only
-on Contact when configured. Without a site ID there is no embed host/request. Email remains visible
-in either case. The hosted runtime owns name/email/message fields, validation, submission and results.
-Never register the element locally, substitute a form or intercept submission. Contact navigation uses
-full document loads via SiteLink because the runtime has no remount API. Copy must describe an enquiry,
-not a confirmed booking/order/payment; no attachments or extra input fields.
-
-For local Jamstacks development, configure an explicit local CDN URL and
-`JAMSTACKS_ALLOW_LOCAL_CDN=1`; remote builds reject localhost. A locally loaded component does not prove
-real message delivery. Test delivery separately against a configured site/backend.
-
-## Checks and preview
+To exercise a project-path export, build once with the ID blank, then build again with a
+public test ID. Check both contact states, the full-document links and canonical URLs.
 
 ```sh
-npm run check
 PAGES_BASE_PATH=/preview PAGES_BASE_URL=https://owner.github.io/preview npm run build
 npm start -- --base /preview --port 3000
 ```
-
-Tests cover config/provisioner compatibility, embed state, content rules, optional opening hours,
-and structured-data escaping. Typecheck uses Next's generated route types.
-When changing the Contact integration, base paths or canonical URLs, check the exported HTML and
-sitemap. Verify both configured and unconfigured Contact with the corresponding build settings.
-Test light/dark at desktop and mobile widths, keyboard navigation, unknown routes, repeated Contact
-navigation and any added browser interactions. Return to a normal build before capturing final assets.
 
 ## GitHub Pages deployment
 
@@ -145,22 +128,17 @@ API connection origin. Derive actual directives from the deployed component. Opt
 `frame-src https://www.google.com`. Apply CSP at the host; static export cannot set response headers
 through a running Next.js server. Do not put private credentials into CSP or relax policies blindly.
 
-## Publishing assets and structure
+## Gallery publishing assets
 
-`app/`, `components/`, `content/`, `lib/` and `types/` are the website. `scripts/` includes static
-preview and verification, `tests/` covers customer behavior, and `.github/` supplies deployment.
-`jamstacks/` is removable gallery-only source metadata. Ordinary builds, tests and Pages work after
-it is deleted. To publish a gallery template, create [its manifest](jamstacks/README.md) and capture
-genuine screenshots before running its separate publishing test:
+`jamstacks/` contains the removable manifest, viewport captures and capture report. After a fresh
+normal build, regenerate the light and dark captures with the portal’s screenshot tool and validate
+them separately from the customer site:
 
 ```sh
-node /home/mythz/src/mythz/jamstacks.net/tools/template-screenshots/capture.mjs \
-  --template /path/to/next-type-style --modes light,dark --executable /usr/bin/chromium
+node /path/to/jamstacks.net/tools/template-screenshots/capture.mjs \
+  --template "$PWD" --modes light,dark --executable /usr/bin/chromium
 node --test jamstacks/config.test.mjs
 ```
 
-Before publication: replace neutral content and shell; validate industry data/schema and all links;
-choose licensed fonts; verify both themes/base-path/embed states; create a neutral 1200×630 public/og.png
-from the finished design and wire metadata; replace the icon; generate gallery captures and validate;
-confirm domain/Pages settings and HTTPS; remove `plan/` and `.claude/skills/` after review. The website must not import or
-link the planning folder. No stock screenshot or OG image is supplied as if it were final.
+Use the plan and shared build instructions for initial review. After review, remove `plan/` and
+`.claude/skills/` before publishing a gallery template.

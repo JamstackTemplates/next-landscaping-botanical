@@ -1,35 +1,30 @@
-// Neutral starter content. Replace with the owner's real details or a template's fictitious brief.
-export interface Business {
-  /** Public display name; also update site.config.json's name when renaming. */
-  name: string;
-  /** Short headline for the home page. */
-  tagline: string;
-  /** Plain-text introduction used by the page and fallback metadata. */
-  introduction: string;
-  /** Public contact address, never a private notification destination. */
-  email: string;
-  /** Public number; blank hides it. */
-  phone: string;
-  /** Contact copy; the hosted form supports name, email and message only. */
+export const business = {
+  name: 'Bramble & Basalt Landscapes',
+  tagline: 'Whole yards, rebuilt for the high desert.',
+  introduction: 'We design, pave, plant and water Central Oregon gardens as one job, from the first sketch to the last drip emitter.',
+  email: 'studio@brambleandbasalt.example',
+  phone: '(541) 555-0148',
+  address: {
+    streetAddress: '410 NE Greenwood Ave',
+    addressLocality: 'Bend',
+    addressRegion: 'OR',
+    postalCode: '97701',
+    addressCountry: 'US',
+  },
+  serviceArea: ['Bend', 'Redmond', 'Sisters', 'Tumalo', 'Sunriver', 'La Pine'],
   enquiries: {
-    /** Contact page heading. */
-    title: string;
-    /** No booking, payment or delivery promises. */
-    introduction: string;
-    /** Suggestions for the message, not additional form inputs. */
-    usefulToInclude: string[];
-  };
-}
-
-export const business: Business = {
-  name: 'Jamstacks starter',
-  tagline: 'A foundation for your next website.',
-  introduction: 'Replace this neutral content with the business story, services and details that matter to its visitors.',
-  email: 'hello@example.com',
-  phone: '',
-  enquiries: {
-    title: 'Get in touch',
-    introduction: 'Send a question or enquiry. Arrangements are confirmed only when the business replies.',
-    usefulToInclude: ['What you would like to discuss', 'Any relevant dates or details'],
+    title: 'Request a site visit',
+    introduction: "Tell us about your yard and we'll reply within two working days to suggest a time for a site visit. A visit is only arranged once we've agreed a time with you.",
+    usefulToInclude: [
+      'The property’s town or neighbourhood',
+      'Rough yard size, slope, and what’s there now (lawn, gravel, bare fill)',
+      'Which services interest you (design, paving, planting or irrigation)',
+      'A rough budget range and when you’d like work to start',
+      'Two or three times that suit you for a visit',
+    ],
   },
 };
+
+export const phoneHref = `tel:+1${business.phone.replace(/\D/g, '')}`;
+export const emailHref = `mailto:${business.email}`;
+export const studioAddress = `${business.address.streetAddress}, ${business.address.addressLocality}, ${business.address.addressRegion} ${business.address.postalCode}`;

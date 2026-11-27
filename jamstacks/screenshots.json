@@ -1,0 +1,22 @@
+{
+  "templateId": "next-landscaping-botanical",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "949a8471a4d651f5f2ed2754b1354ee88876b3e5fff2463b44c547f16475044b",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 241945
+    },
+    {
+      "mode": "dark",
+      "sha256": "f74aec70c8f96dc71afc1ff906d5a5ab53cbf2de5387bd4002e90e4b5691ef8e",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 219475
+    }
+  ]
+}

@@ -45,3 +45,15 @@ export function openingLabel(hours: readonly OpeningHours[], timeZone: string, n
   }
   return 'Closed · see opening hours';
 }
+
+export function displayClock(value: string) {
+  const hour = Number(value.slice(0, 2));
+  return `${hour % 12 || 12}:${value.slice(3)} ${hour < 12 ? 'am' : 'pm'}`;
+}
+
+export function studioOpeningLabel(hours: readonly OpeningHours[], timeZone: string, now = new Date()) {
+  return openingLabel(hours, timeZone, now)
+    .replace(/^Open now/, 'Studio open now')
+    .replace(/ at (?=\d)/, ' ')
+    .replace(/\d{2}:\d{2}/, displayClock);
+}

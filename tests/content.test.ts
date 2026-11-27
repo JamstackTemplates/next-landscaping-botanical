@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { business } from '../content/business.ts';
-import { jsonLd } from '../lib/structured-data.ts';
+import { hours } from '../content/hours.ts';
+import { businessStructuredData, jsonLd } from '../lib/structured-data.ts';
 
 test('business content has actionable required fields', () => {
   for (const key of ['name', 'tagline', 'introduction', 'email'] as const) assert.ok(business[key].trim(), `business.${key}: required`);
@@ -16,4 +17,15 @@ test('inline JSON-LD escapes closing script content without changing values', ()
   const encoded = jsonLd(value);
   assert.ok(!encoded.includes('<'), 'JSON-LD must escape <');
   assert.deepEqual(JSON.parse(encoded), value);
+});
+
+test('landscaping business markup derives address, service area and open days from content', () => {
+  const schema = businessStructuredData();
+  assert.equal(schema['@type'], 'HomeAndConstructionBusiness');
+  assert.equal(schema.additionalType, 'LandscapingBusiness');
+  assert.deepEqual(schema.address, { '@type': 'PostalAddress', ...business.address });
+  assert.deepEqual(schema.areaServed.map(place => place.name), business.serviceArea);
+  assert.deepEqual(schema.openingHoursSpecification.map(({dayOfWeek, opens, closes}) => ({
+    day: dayOfWeek.split('/').at(-1), opens, closes,
+  })), hours.filter(day => day.opens));
 });
