@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { business } from '../content/business';
 import { absoluteUrl, asset } from './paths';
 import { site } from './site';
 
@@ -12,12 +11,12 @@ const image = {
 
 export function pageMetadata(path: string, description: string, title?: string): Metadata {
   const canonical = absoluteUrl(path);
-  const socialTitle = title ? `${title} · ${business.name}` : business.name;
+  const socialTitle = title ? `${title} · ${site.name}` : site.name;
   return {
     ...(title ? { title } : {}),
     description,
     alternates: { canonical },
-    openGraph: { type: 'website', siteName: business.name, title: socialTitle, description, url: canonical, images: [image] },
+    openGraph: { type: 'website', siteName: site.name, title: socialTitle, description, url: canonical, images: [image] },
     twitter: { card: 'summary_large_image', title: socialTitle, description, images: [image.url] },
   };
 }

@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
+import { enquiries, headline, introduction, publicEmail, publicPhone, serviceTowns, studioAddress } from '../content/business.ts';
 import { hours } from '../content/hours.ts';
 import { businessStructuredData, jsonLd } from '../lib/structured-data.ts';
 
 test('business content has actionable required fields', () => {
-  for (const key of ['name', 'tagline', 'introduction', 'email'] as const) assert.ok(business[key].trim(), `business.${key}: required`);
-  assert.match(business.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'business.email: valid public email required');
-  assert.ok(business.enquiries.title.trim(), 'business.enquiries.title: required');
-  assert.ok(business.enquiries.introduction.trim(), 'business.enquiries.introduction: required');
-  assert.ok(business.enquiries.usefulToInclude.length, 'business.enquiries.usefulToInclude: include message guidance');
-  for (const tip of business.enquiries.usefulToInclude) assert.ok(tip.trim(), 'business.enquiries.usefulToInclude: empty tip');
+  for (const [key, value] of Object.entries({ headline, introduction, publicEmail })) assert.ok(value.trim(), `business.${key}: required`);
+  assert.match(publicEmail, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'publicEmail: valid public email required');
+  assert.ok(enquiries.title.trim(), 'enquiries.title: required');
+  assert.ok(enquiries.introduction.trim(), 'enquiries.introduction: required');
+  assert.ok(enquiries.usefulToInclude.length, 'enquiries.usefulToInclude: include message guidance');
+  for (const tip of enquiries.usefulToInclude) assert.ok(tip.trim(), 'enquiries.usefulToInclude: empty tip');
 });
 test('inline JSON-LD escapes closing script content without changing values', () => {
   const value = { name: '</script><script>alert(1)</script>', text: '< & >' };
@@ -23,9 +23,13 @@ test('landscaping business markup derives address, service area and open days fr
   const schema = businessStructuredData();
   assert.equal(schema['@type'], 'HomeAndConstructionBusiness');
   assert.equal(schema.additionalType, 'LandscapingBusiness');
-  assert.deepEqual(schema.address, { '@type': 'PostalAddress', ...business.address });
-  assert.deepEqual(schema.areaServed.map(place => place.name), business.serviceArea);
-  assert.deepEqual(schema.openingHoursSpecification.map(({dayOfWeek, opens, closes}) => ({
+  const openDays = hours.filter(day => day.opens);
+  assert.equal(schema.slogan, headline);
+  assert.equal(schema.email, publicEmail);
+  assert.equal(schema.telephone, publicPhone || undefined);
+  assert.deepEqual(schema.address, studioAddress ? { '@type': 'PostalAddress', ...studioAddress } : undefined);
+  assert.deepEqual(schema.areaServed?.map(place => place.name), serviceTowns.length ? serviceTowns : undefined);
+  assert.deepEqual(schema.openingHoursSpecification?.map(({ dayOfWeek, opens, closes }) => ({
     day: dayOfWeek.split('/').at(-1), opens, closes,
-  })), hours.filter(day => day.opens));
+  })), openDays.length ? openDays : undefined);
 });

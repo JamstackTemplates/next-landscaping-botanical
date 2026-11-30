@@ -23,15 +23,17 @@ components. Put headings, calls to action, labels and captions in page order. Ba
 own the semantic markup, Tailwind styles, accessibility and behavior. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
+fields, prices, availability and references with item-specific failures. Rename in
 site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
 Project additions and Home folio selection belong in `content/projects.ts`, nursery stock in
-`content/plants.ts`, guide budgets and Garden Section keys in `content/services.ts`, and studio
-hours in `content/hours.ts`. Keep route copy with its page, illustration geometry in
-`components/art/` and editable contact details in `content/business.ts`.
+`content/plants.ts`, guide budgets and Garden Section keys in `content/services.ts`, and the setup literals for the home headline, introduction, contacts, postal address, service area and
+office hours in `content/business.ts`. The site name, description and time zone come from
+`site.config.json`. Keep route copy with its page and illustration geometry in `components/art/`.
+After changing a reviewed setup literal or file, refresh the hashes in `jamstacks/setup.json` and
+`jamstacks/config.json`.
 
 ## Styling: Tailwind CSS v4
 

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { business } from '../../content/business';
+import { serviceTowns } from '../../content/business';
 import type { PlantKind } from '../../content/plants';
 import type { Project } from '../../content/projects';
 import type { ServiceId } from '../../content/services';
@@ -140,7 +140,7 @@ const townPoints: Record<string, MapPoint> = {
 
 export function ServiceMap() {
   const id = useId();
-  return <svg viewBox="0 0 430 275" className="service-map" role="img" aria-label={`Schematic showing the Deschutes River, Pilot Butte and the Central Oregon service area: ${business.serviceArea.join(', ')}`}>
+  return <svg viewBox="0 0 430 275" className="service-map" role="img" aria-label={`Schematic showing the Deschutes River, Pilot Butte and the Central Oregon service area: ${serviceTowns.join(', ')}`}>
     <EngravingPatterns id={id} />
     <g fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round">
       <path d="M10 13h410v250H10ZM16 19h398v238H16Z" opacity=".5" />
@@ -152,7 +152,7 @@ export function ServiceMap() {
       <g className="svg-label" fill="currentColor" stroke="none" fontSize="10">
         <text x="47" y="35">N</text><text x="295" y="172">PILOT BUTTE</text>
         <text x="172" y="37" fill="var(--water)">DESCHUTES R.</text>
-        {business.serviceArea.map(town => {
+        {serviceTowns.map(town => {
           const point = townPoints[town];
           if (!point) return null;
           const [x,y,dx,dy] = point;

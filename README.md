@@ -24,11 +24,11 @@ Services, Plants and Contact. The illustrated error page exports to `404.html`.
 | File | Owns |
 | --- | --- |
 | `app/page.tsx` and `app/<route>/page.tsx` | Page copy, headings, calls to action, composition and metadata |
-| `content/business.ts` | Business name, tagline, introduction, email, phone, street address, towns and enquiry guidance |
+| `content/business.ts` | Home headline and introduction, email, phone, address, service area, office hours and enquiry guidance |
 | `content/projects.ts` | Completed project plates and the Home folio |
 | `content/plants.ts` | Specimen tags, plant characteristics and current stock |
 | `content/services.ts` | Service scope, starting prices, durations and Garden Section keys |
-| `content/process.ts` and `content/hours.ts` | Four survey stations and seven local weekdays |
+| `content/process.ts` | Four survey stations |
 | `site.config.json` | Provisioner-managed public name, description, domain, time zone and Jamstacks integration |
 | `app/tailwind.input.css` and `components/art/` | Light and dark themes and reusable inline engravings |
 | `lib/structured-data.ts` and `app/sitemap.ts` | Schema and public route inventory |
@@ -39,8 +39,7 @@ Services, Plants and Contact. The illustrated error page exports to `404.html`.
 ### Add a completed project
 
 Copy a row in `content/projects.ts` and give it a new lowercase, hyphenated `id`. That ID becomes its
-link on Projects. Set `title`, `neighborhood` (an empty string is fine), and `town` from the service
-area. Add the relevant service IDs, the yard area in square feet, the duration in whole weeks and
+link on Projects. Set `title`, `neighborhood` (an empty string is fine), and `town` for the project. Add the relevant service IDs, the yard area in square feet, the duration in whole weeks and
 the completion month in `YYYY-MM` format. Write one sentence each for `before` and `after`. Reference
 three to five existing plant IDs. The plate generates both vignettes from the new item.
 
@@ -66,11 +65,16 @@ and select the corresponding layer.
 
 ### Update shared details
 
-Use `content/business.ts` for contact details and towns, and update both `business.name` and
-`site.config.json.name` when renaming the business. The schematic town positions are in `components/art/field.tsx`.
-Change the weekly `opens` and `closes` values in `content/hours.ts` using local 24-hour times.
-Closed days omit both values. Hours apply to the phone and yard, with same-day intervals.
-The open-now line starts in the browser and refreshes once a minute in the configured time zone.
+Use `site.config.json` for the business name, search description and time zone. Use `content/business.ts`
+for the homepage headline and introduction, contact details and service area. Enter the service area
+as a comma-separated list, and the postal address as five lines for street, locality, region, postcode
+and country code. Preserve empty lines for an omitted region or postcode. The demo schematic is in
+`components/art/field.tsx` and is removed from the homepage when portal setup changes the address or service area.
+
+Use local 24-hour times in `officeHours`, for example `Mo-Fr 07:00–16:30; Sa 08:00–12:00`.
+Leave out closed days. Hours apply to the phone and yard. The open-now line refreshes once a minute
+in the configured time zone. Leave the optional phone, address, service area or hours as empty strings
+to hide their details.
 
 The site self-hosts Sorts Mill Goudy roman and italic, Proza Libre 400–600, and upright Victor Mono
 via npm. Each package includes its SIL Open Font License 1.1 in `node_modules`. The site also
@@ -92,7 +96,7 @@ adapting the demo. The provisioner can supply `jamstacks.siteId`, `jamstacks.cdn
 | `PAGES_BASE_URL` | Pages origin and path for canonical URLs |
 | `JAMSTACKS_ALLOW_LOCAL_CDN` | Localhost opt-in for local embed development |
 
-Contact always shows the public email and phone. With a site ID, Contact renders the
+Contact always shows the public email and shows the phone when provided. With a site ID, Contact renders the
 `<jamstacks-support-form>` host and one site bootstrap. The hosted runtime owns its name, email
 and message fields, validation, submission and delivery feedback. With a blank site ID,
 Contact shows an email enquiry plate. Links entering or leaving Contact load the full

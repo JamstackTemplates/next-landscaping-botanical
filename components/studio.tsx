@@ -1,39 +1,35 @@
-import { business, emailHref, phoneHref, studioAddress } from '../content/business';
+import { emailHref, mapAddress, phoneHref, publicEmail, publicPhone, serviceTowns, studioAddress } from '../content/business';
 import { hours } from '../content/hours';
 import { displayClock } from '../lib/hours';
 import { mapDirectionsUrl } from '../lib/maps';
-import { ServiceMap } from './art/field';
 import { OpenBadge } from './open-badge';
 import { TimeZoneNote } from './time-zone-note';
 
 export function EmailLink({ className = 'text-link' }: { className?: string }) {
-  return <a className={`${className} wrap-anywhere`} href={emailHref}>{business.email}</a>;
+  return <a className={`${className} wrap-anywhere`} href={emailHref}>{publicEmail}</a>;
 }
 
 export function PhoneLink({ className = 'text-link' }: { className?: string }) {
-  return <a className={className} href={phoneHref}>{business.phone}</a>;
+  return <a className={className} href={phoneHref}>{publicPhone}</a>;
 }
 
 export function StudioAddress() {
+  if (!studioAddress) return null;
+  const { streetAddress, addressLocality, addressRegion, postalCode, addressCountry } = studioAddress;
+  const regionAndPostcode = [addressRegion, postalCode].filter(Boolean).join(' ');
+  const addressLine = [streetAddress, addressLocality, regionAndPostcode, addressCountry].filter(Boolean).join(', ');
   return <>
-    <address className="mt-1 not-italic">{studioAddress}</address>
+    <address className="mt-1 not-italic">{addressLine}</address>
     <p className="mt-1 text-sm text-muted">Near the foot of Pilot Butte. Stone yard visits are by appointment.</p>
-    <a className="text-link mt-2 inline-block text-sm" href={mapDirectionsUrl(studioAddress)}>Directions to the studio</a>
+    <a className="text-link mt-2 inline-block text-sm" href={mapDirectionsUrl(mapAddress)}>Directions to the studio</a>
   </>;
 }
 
 export function Towns() {
   return <ul className="flex flex-wrap gap-x-2 gap-y-1 text-sm">
-    {business.serviceArea.map((town, index) =>
+    {serviceTowns.map((town, index) =>
       <li key={town}>{index > 0 && <span aria-hidden="true" className="mr-2 text-muted">·</span>}{town}</li>)}
   </ul>;
-}
-
-export function SurveyMap() {
-  return <figure>
-    <ServiceMap />
-    <figcaption className="measurement mt-2">Central Oregon · schematic survey</figcaption>
-  </figure>;
 }
 
 function timeRange(opens: string, closes: string) {

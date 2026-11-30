@@ -5,7 +5,7 @@ import { ThemeScript } from 'jamstacks/server';
 import { SiteHeader } from '../components/site-header';
 import { SiteFooter } from '../components/site-footer';
 import { PlateReveals } from '../components/plate-reveals';
-import { business } from '../content/business';
+import { introduction } from '../content/business';
 import { site } from '../lib/site';
 import '@fontsource/sorts-mill-goudy/latin-400.css';
 import '@fontsource/sorts-mill-goudy/latin-400-italic.css';
@@ -16,8 +16,8 @@ import '@fontsource-variable/victor-mono/wght.css';
 import './tailwind.input.css';
 
 export const metadata: Metadata = {
-  title: { default: business.name, template: `%s — ${business.name}` },
-  description: site.description || business.introduction,
+  title: { default: site.name, template: `%s — ${site.name}` },
+  description: site.description || introduction,
   ...(site.url ? { metadataBase: new URL(`${site.url}/`) } : {}),
 };
 

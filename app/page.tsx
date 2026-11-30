@@ -1,25 +1,30 @@
-import { business } from '../content/business';
+import { headline, introduction, serviceTowns, studioAddress, studioLocality } from '../content/business';
+import { hours } from '../content/hours';
 import { plants } from '../content/plants';
 import { projects } from '../content/projects';
+import { ServiceMap } from '../components/art/field';
 import { GardenSection } from '../components/garden-section';
 import { ClosingPlate, Hero, PlateHeading, ProcessStations, VisitLink } from '../components/plates';
 import { PlantTag } from '../components/plant-tag';
 import { ProjectPlate } from '../components/project-plate';
 import { SiteLink } from '../components/site-link';
-import { HoursLedger, StudioAddress, SurveyMap, Towns } from '../components/studio';
+import { HoursLedger, StudioAddress, Towns } from '../components/studio';
 import { pageMetadata } from '../lib/metadata';
 import { site } from '../lib/site';
 import { businessStructuredData, jsonLd } from '../lib/structured-data';
 
-export const metadata = pageMetadata('/', site.description || business.introduction);
+export const metadata = pageMetadata('/', site.description || introduction);
 
 export default function HomePage() {
-  const [opening, ...rest] = business.tagline.split(', ');
+  const headlineParts = headline.match(/^(.+?[,!.?]\s+)(.+)$/);
+  const hasServiceArea = serviceTowns.length > 0;
+  const hasHours = hours.length > 0;
+  const hasStudio = Boolean(studioAddress) || hasHours;
   return <>
     <Hero>
-      <Hero.Edition>PL. I · Landscape design &amp; build · Bend, OR</Hero.Edition>
-      <Hero.Heading>{opening}{rest.length > 0 && <>, <em>{rest.join(', ')}</em></>}</Hero.Heading>
-      <Hero.Introduction>{business.introduction}</Hero.Introduction>
+      <Hero.Edition>PL. I · Landscape design &amp; build{studioLocality && ` · ${studioLocality}`}</Hero.Edition>
+      <Hero.Heading>{headlineParts ? <>{headlineParts[1]}<em>{headlineParts[2]}</em></> : headline}</Hero.Heading>
+      <Hero.Introduction>{introduction}</Hero.Introduction>
       <Hero.Actions><VisitLink /><SiteLink href="/projects/" className="text-link">See the transformations</SiteLink></Hero.Actions>
     </Hero>
 
@@ -57,20 +62,25 @@ export default function HomePage() {
       </div>
     </section>
 
-    <section className="wrap section-space grid items-start gap-10 md:grid-cols-[1.25fr_1fr] xl:gap-22">
-      <div>
+    {(hasServiceArea || hasStudio) && <section className={`wrap section-space grid items-start gap-10 xl:gap-22 ${hasServiceArea && hasStudio ? 'md:grid-cols-[1.25fr_1fr]' : ''}`}>
+      {hasServiceArea && <div>
         <PlateHeading edition="Section B–B · Deschutes Country">Where we work</PlateHeading>
         <div className="mb-4"><Towns /></div>
-        <SurveyMap />
-      </div>
-      <div className="border-l border-line pl-5 sm:pl-8">
-        <p className="eyebrow section-kicker">Bend · Oregon</p>
+        <figure>
+          <ServiceMap />
+          <figcaption className="measurement mt-2">Central Oregon · schematic survey</figcaption>
+        </figure>
+      </div>}
+      {hasStudio && <div className="border-l border-line pl-5 sm:pl-8">
+        {studioLocality && <p className="eyebrow section-kicker">{studioLocality}</p>}
         <h2 className="font-display text-[clamp(2.4rem,4.5vw,4.4rem)]">Studio &amp; stone yard</h2>
         <StudioAddress />
-        <h3 className="mt-5 text-2xl">Office hours</h3>
-        <HoursLedger />
-      </div>
-    </section>
+        {hasHours && <>
+          <h3 className="mt-5 text-2xl">Office hours</h3>
+          <HoursLedger />
+        </>}
+      </div>}
+    </section>}
 
     <div className="wrap drip-rule" aria-hidden="true" />
     <ClosingPlate>Walk the yard with us</ClosingPlate>

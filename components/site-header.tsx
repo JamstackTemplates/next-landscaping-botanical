@@ -1,5 +1,6 @@
 import { DarkModeToggle } from 'jamstacks';
-import { business } from '../content/business';
+import { enquiries } from '../content/business';
+import { site } from '../lib/site';
 import { WordmarkSeal } from './art/botanical';
 import { MobileNav } from './mobile-nav';
 import { SiteLink } from './site-link';
@@ -12,12 +13,14 @@ const pages = [
 ];
 
 export function Wordmark() {
-  const [first, ...rest] = business.name.replace(/ Landscapes$/, '').split(' & ');
-  return <SiteLink href="/" className="wordmark" aria-label={`${business.name} home`}>
+  const suffix = site.name.match(/\s+(Landscapes)$/i);
+  const displayName = suffix ? site.name.slice(0, suffix.index) : site.name;
+  const [first, ...rest] = displayName.split(' & ');
+  return <SiteLink href="/" className="wordmark" aria-label={`${site.name} home`}>
     <WordmarkSeal />
     <span aria-hidden="true">
       <span className="wordmark-name">{first}{rest.length > 0 && <> <i>&amp;</i> {rest.join(' & ')}</>}</span>
-      <span className="eyebrow wordmark-label">Landscapes</span>
+      {suffix && <span className="eyebrow wordmark-label">{suffix[1]}</span>}
     </span>
   </SiteLink>;
 }
@@ -38,7 +41,7 @@ export function SiteHeader() {
       </nav>
       <div className="flex shrink-0 items-center gap-2 sm:gap-4">
         <div className="theme-control hidden lg:block"><DarkModeToggle /></div>
-        <SiteLink href="/contact/" className="button header-cta">{business.enquiries.title}</SiteLink>
+        <SiteLink href="/contact/" className="button header-cta">{enquiries.title}</SiteLink>
         <MobileNav>
           <nav aria-label="Main" className="main-nav eyebrow grid pb-2"><Navigation numbered /></nav>
           <div className="theme-control flex items-center justify-between gap-4 border-t border-line pt-3">

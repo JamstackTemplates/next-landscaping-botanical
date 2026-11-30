@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { business } from '../content/business';
+import { enquiries } from '../content/business';
 import { ProcessArt, Sprig } from './art/field';
 import { processSteps } from '../content/process';
 import { SiteLink } from './site-link';
@@ -21,8 +21,7 @@ function HeroSection({ children }: Children) {
   </section>;
 }
 
-// The home page plate: a hand-coloured engraving of a terraced basalt garden beneath Pilot Butte and the
-// Three Sisters, in morning light (public/hero-light.webp) or by moon and path lights (public/hero-dark.webp).
+// The home page plate shows a terraced basalt garden in morning light or lit by moon and path lights.
 // `.hero-art` in app/tailwind.input.css picks the image for the active theme, so only one is downloaded.
 function HeroImage() {
   const style = {
@@ -35,13 +34,13 @@ function HeroImage() {
 
 export const Hero = Object.assign(HeroSection, {
   Edition: function Edition({ children }: Children) { return <p className="eyebrow hero-kicker">{children}</p>; },
-  Heading: function Heading({ children }: Children) { return <h1 id="hero-title">{children}</h1>; },
+  Heading: function Heading({ children }: Children) { return <h1 id="hero-title" className="wrap-anywhere">{children}</h1>; },
   Introduction: function Introduction({ children }: Children) { return <p className="hero-intro">{children}</p>; },
   Actions: function Actions({ children }: Children) { return <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 sm:mt-8">{children}</div>; },
 });
 
 export function VisitLink() {
-  return <SiteLink href="/contact/" className="button">{business.enquiries.title}</SiteLink>;
+  return <SiteLink href="/contact/" className="button">{enquiries.title}</SiteLink>;
 }
 
 export function PlateHeading({ children, edition }: Children & { edition?: ReactNode }) {

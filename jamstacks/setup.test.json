@@ -1,0 +1,29 @@
+{
+  "domain": "elanandlarch.example",
+  "values": {
+    "name": "Élan & Larch Garden Studio",
+    "description": "Garden design and build in Bath, Somerset, with tailored terraces, rain gardens and planting for year-round interest. Arrange a garden visit.",
+    "headline": "Make room to grow. Stay out a little longer.",
+    "introduction": "We turn awkward plots into places to linger, with tailored terraces, layered planting and room for all seasons.",
+    "email": "studio@elanandlarch.example",
+    "phone": "+44 117 496 0217",
+    "serviceArea": "Bath, Frome, Bradford-on-Avon, Keynsham, Wells",
+    "address": {
+      "streetAddress": "28 Upper Bristol Road",
+      "addressLocality": "Bath",
+      "addressRegion": "Somerset",
+      "postalCode": "BA1 2NT",
+      "addressCountry": "GB"
+    },
+    "hours": {
+      "monday": "09:30–18:00",
+      "tuesday": "09:30–18:00",
+      "wednesday": "10:00–15:30",
+      "thursday": "09:30–18:00",
+      "friday": "10:00–15:30",
+      "saturday": "",
+      "sunday": ""
+    },
+    "timeZone": "Europe/London"
+  }
+}

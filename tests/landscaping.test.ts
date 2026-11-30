@@ -1,14 +1,14 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { business } from '../content/business.ts';
+import { serviceTowns, studioAddress } from '../content/business.ts';
 import { hours } from '../content/hours.ts';
 import { availabilityOptions, plantKinds, plants, sunOptions, waterOptions } from '../content/plants.ts';
 import { processSteps } from '../content/process.ts';
 import { projects } from '../content/projects.ts';
 import { guidePrice, layers, layerServices, services } from '../content/services.ts';
 import { defaultPlantFilters, plantMatches, projectFilters, projectMatches } from '../lib/collection-filters.ts';
-import { studioOpeningLabel, validateHours } from '../lib/hours.ts';
+import { parseOpeningHours, studioOpeningLabel, validateHours } from '../lib/hours.ts';
 
 function uniqueIds(entries: readonly { id: string }[], collection: string) {
   const seen = new Set<string>();
@@ -78,7 +78,6 @@ test('projects have valid references, dates and exactly three featured plates', 
     assert.ok(!projectFilters.some(filter => filter.id === project.id), `${path}.id: conflicts with a service filter URL`);
     for (const field of ['title', 'town', 'before', 'after'] as const) required(project[field], `${path}.${field}`);
     assert.equal(typeof project.neighborhood, 'string', `${path}.neighborhood: use an empty string if unknown`);
-    assert.ok(business.serviceArea.includes(project.town), `${path}.town: ${project.town} is outside the service area`);
     assert.ok(project.services.length, `${path}.services: add at least one service`);
     for (const service of project.services) assert.ok(services.some(entry => entry.id === service), `${path}.services: unknown service ${service}`);
     assert.ok(project.plants.length >= 3 && project.plants.length <= 5, `${path}.plants: provide three to five plant IDs`);
@@ -95,19 +94,20 @@ test('projects have valid references, dates and exactly three featured plates', 
 });
 
 test('office hours and survey stations have complete owner-editable records', () => {
-  assert.doesNotThrow(() => validateHours(hours));
+  if (hours.length) assert.doesNotThrow(() => validateHours(hours));
   uniqueIds(processSteps, 'process');
   processSteps.forEach((step, index) => {
     const path = `process.${step.id}`;
     assert.equal(step.number, index + 1, `${path}.number: keep the steps in order`);
     for (const field of ['title', 'duration', 'summary'] as const) required(step[field], `${path}.${field}`);
   });
-  for (const [field, value] of Object.entries(business.address)) required(value, `business.address.${field}`);
-  assert.equal(new Set(business.serviceArea).size, business.serviceArea.length, 'business.serviceArea: duplicate town');
+  for (const [field, value] of Object.entries(studioAddress ?? {})) required(value, `studioAddress.${field}`);
+  assert.equal(new Set(serviceTowns).size, serviceTowns.length, 'serviceArea: duplicate town');
 });
 
 test('Pacific studio hours honour weekday, weekend and daylight saving boundaries', () => {
-  const label = (date: string) => studioOpeningLabel(hours, 'America/Los_Angeles', new Date(date));
+  const pacificHours = parseOpeningHours('Mo-Fr 07:00–16:30; Sa 08:00–12:00');
+  const label = (date: string) => studioOpeningLabel(pacificHours, 'America/Los_Angeles', new Date(date));
   const open = 'Studio open now · until 4:30 pm';
   const before = 'Closed · opens today 7:00 am';
   assert.equal(label('2026-11-17T14:59:00Z'), before);

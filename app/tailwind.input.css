@@ -150,10 +150,10 @@
   .service-icon { display: block; width: 3rem; height: 3rem; }
 
   .site-header { position: relative; z-index: 5; border-bottom: 1px solid var(--keyline); background: var(--bg); }
-  .wordmark { display: inline-flex; align-items: center; gap: .65rem; white-space: nowrap; line-height: 1; }
+  .wordmark { display: inline-flex; align-items: center; gap: .65rem; min-width: 0; line-height: 1; }
   .wordmark:hover { text-decoration: none; }
   .wordmark svg { color: var(--primary-ink); flex: none; }
-  .wordmark-name { display: block; font: 400 1.65rem/.98 var(--font-display); letter-spacing: -.045em; }
+  .wordmark-name { display: block; overflow-wrap: anywhere; font: 400 1.65rem/.98 var(--font-display); letter-spacing: -.045em; }
   .wordmark-label { display: block; font-size: .58rem; letter-spacing: .19em; margin-top: .27rem; }
   .main-nav a { display: flex; align-items: baseline; gap: .32rem; padding-block: .45rem; }
   .main-nav a span { font-size: .59rem; color: var(--primary-ink); }

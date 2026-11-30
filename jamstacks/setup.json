@@ -1,0 +1,546 @@
+{
+  "schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "description",
+      "headline",
+      "introduction",
+      "email"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "title": "Website title",
+        "maxLength": 100
+      },
+      "description": {
+        "type": "string",
+        "title": "Search description",
+        "maxLength": 300,
+        "description": "Used in search and link previews.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "headline": {
+        "type": "string",
+        "title": "Homepage headline",
+        "maxLength": 120
+      },
+      "introduction": {
+        "type": "string",
+        "title": "Homepage introduction",
+        "maxLength": 500,
+        "description": "Introduce your landscaping business in your own words.",
+        "ui": {
+          "widget": "textarea"
+        }
+      },
+      "email": {
+        "type": "string",
+        "title": "Public email",
+        "maxLength": 254,
+        "format": "email",
+        "ui": {
+          "autocomplete": "email"
+        }
+      },
+      "phone": {
+        "type": "string",
+        "title": "Public phone",
+        "maxLength": 32,
+        "format": "tel",
+        "ui": {
+          "autocomplete": "tel"
+        },
+        "description": "Include the country code for callers from abroad."
+      },
+      "serviceArea": {
+        "type": "string",
+        "title": "Service area",
+        "maxLength": 100,
+        "description": "List the towns or regions you serve, separated by commas."
+      },
+      "address": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Studio address",
+        "description": "Shown on the website and used for directions to your studio.",
+        "additionalProperties": false,
+        "properties": {
+          "streetAddress": {
+            "type": "string",
+            "title": "Street address",
+            "maxLength": 150,
+            "ui": {
+              "autocomplete": "street-address"
+            }
+          },
+          "addressLocality": {
+            "type": "string",
+            "title": "Town or city",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level2"
+            }
+          },
+          "addressRegion": {
+            "type": "string",
+            "title": "Region",
+            "maxLength": 100,
+            "ui": {
+              "autocomplete": "address-level1"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "title": "Postcode",
+            "maxLength": 30,
+            "ui": {
+              "autocomplete": "postal-code"
+            }
+          },
+          "addressCountry": {
+            "type": "string",
+            "title": "Country code",
+            "maxLength": 2,
+            "format": "country-code",
+            "ui": {
+              "autocomplete": "country",
+              "placeholder": "US"
+            }
+          }
+        },
+        "required": [
+          "streetAddress",
+          "addressLocality",
+          "addressCountry"
+        ]
+      },
+      "hours": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "title": "Opening hours",
+        "description": "Use 24-hour times such as 09:00–17:00. Leave a day blank if you’re closed.",
+        "additionalProperties": false,
+        "properties": {
+          "monday": {
+            "type": "string",
+            "title": "Monday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "tuesday": {
+            "type": "string",
+            "title": "Tuesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "wednesday": {
+            "type": "string",
+            "title": "Wednesday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "thursday": {
+            "type": "string",
+            "title": "Thursday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "friday": {
+            "type": "string",
+            "title": "Friday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "saturday": {
+            "type": "string",
+            "title": "Saturday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          },
+          "sunday": {
+            "type": "string",
+            "title": "Sunday",
+            "maxLength": 15,
+            "format": "office-hours",
+            "ui": {
+              "placeholder": "09:00–17:00"
+            }
+          }
+        }
+      },
+      "timeZone": {
+        "type": "string",
+        "title": "Time zone",
+        "maxLength": 80,
+        "format": "time-zone",
+        "ui": {
+          "widget": "time-zone"
+        }
+      }
+    }
+  },
+  "files": {
+    "app/page.tsx": "53a93b6851b9d3c68b3806551861b1b0cd4f694cb00f9913813fc981c0b2b55b",
+    "app/plants/page.tsx": "2bde7438bf4adab43dae1f8ab1b00eb37b4f3386b88841060d44d86059edab47",
+    "app/projects/page.tsx": "cb7e700492a8afb831795b22c522b6d703b63830174ba7cdc6090ed7f5f6bcb2",
+    "app/services/page.tsx": "58a5893210fefac15ba0217ea2cb69ba3a7efa6322531ddef9bc2596871f380c",
+    "components/plates.tsx": "7bfd6fb4019770181143af73ac302675656a1a47c5da2e55f94dcdfc00eedc13",
+    "components/site-footer.tsx": "45fa04e167c00c69b39748a6365f9ebc531b6aea7cef773ed83582b9f14cc0b3",
+    "components/studio.tsx": "010fc42828202a415e34e3e1b54e684a6f043096d69e33e319c335cd5704e135",
+    "content/business.ts": "ec8c24f422728139d5907d49f8fc640d5498d3e4edf24ffce0e881416825dd6d",
+    "site.config.json": "02081410879018996ef75f3236d7283a3b785f5a9a8de16b7c95735270d0964f"
+  },
+  "bindings": {
+    "name": {
+      "file": "site.config.json",
+      "property": "name"
+    },
+    "description": {
+      "file": "site.config.json",
+      "property": "description"
+    },
+    "headline": {
+      "file": "content/business.ts",
+      "find": "\"Whole yards, rebuilt for the high desert.\"",
+      "format": "tsValue"
+    },
+    "introduction": {
+      "file": "content/business.ts",
+      "find": "\"We design, pave, plant and water Central Oregon gardens as one job, from the first sketch to the last drip emitter.\"",
+      "format": "tsValue"
+    },
+    "email": {
+      "file": "content/business.ts",
+      "find": "\"studio@brambleandbasalt.example\"",
+      "format": "tsValue"
+    },
+    "phone": {
+      "file": "content/business.ts",
+      "find": "\"+1 (541) 555-0148\"",
+      "format": "tsValue"
+    },
+    "serviceArea": {
+      "file": "content/business.ts",
+      "find": "\"Bend, Redmond, Sisters, Tumalo, Sunriver, La Pine\"",
+      "format": "tsValue"
+    },
+    "address": {
+      "file": "content/business.ts",
+      "find": "\"410 NE Greenwood Ave\\nBend\\nOR\\n97701\\nUS\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "(?<street>[^\\n]+)\\n(?<city>[^\\n]+)\\n(?<region>[^\\n]*)\\n(?<postal>[^\\n]*)\\n(?<country>[A-Z]{2})",
+        "fields": {
+          "streetAddress": "street",
+          "addressLocality": "city",
+          "addressRegion": "region",
+          "postalCode": "postal",
+          "addressCountry": "country"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "address.streetAddress"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressLocality"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressRegion"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.postalCode"
+            ]
+          },
+          "\n",
+          {
+            "fields": [
+              "address.addressCountry"
+            ]
+          }
+        ],
+        "unlessEmpty": [
+          "address.streetAddress"
+        ],
+        "empty": ""
+      }
+    },
+    "hours": {
+      "file": "content/business.ts",
+      "find": "\"Mo-Fr 07:00–16:30; Sa 08:00–12:00\"",
+      "format": "tsValue",
+      "capture": {
+        "pattern": "Mo-Fr (?<weekday>[^;]+); Sa (?<saturday>[^;]+)",
+        "fields": {
+          "monday": "weekday",
+          "tuesday": "weekday",
+          "wednesday": "weekday",
+          "thursday": "weekday",
+          "friday": "weekday",
+          "saturday": "saturday"
+        }
+      },
+      "project": {
+        "parts": [
+          {
+            "fields": [
+              "hours.monday"
+            ],
+            "prefix": "Mo "
+          },
+          {
+            "fields": [
+              "hours.tuesday"
+            ],
+            "prefix": "Tu "
+          },
+          {
+            "fields": [
+              "hours.wednesday"
+            ],
+            "prefix": "We "
+          },
+          {
+            "fields": [
+              "hours.thursday"
+            ],
+            "prefix": "Th "
+          },
+          {
+            "fields": [
+              "hours.friday"
+            ],
+            "prefix": "Fr "
+          },
+          {
+            "fields": [
+              "hours.saturday"
+            ],
+            "prefix": "Sa "
+          },
+          {
+            "fields": [
+              "hours.sunday"
+            ],
+            "prefix": "Su "
+          }
+        ],
+        "separator": "; "
+      }
+    },
+    "timeZone": {
+      "file": "site.config.json",
+      "property": "timeZone"
+    }
+  },
+  "textReplacements": [
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "content/business.ts",
+      "find": "\"We design, pave, plant and water Central Oregon gardens as one job, from the first sketch to the last drip emitter.\"",
+      "format": "tsValue",
+      "replace": "We design, pave, plant and water gardens as one job, from the first sketch to the last drip emitter."
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "Field studies · Central Oregon",
+      "format": "jsxText",
+      "replace": "Field studies · Sample projects"
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "Section B–B · Deschutes Country",
+      "format": "jsxText",
+      "replace": "Section B–B · Service area"
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "Plants for the high desert",
+      "format": "jsxText",
+      "replace": "Explore the plant palette"
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "        <figure>\n          <ServiceMap />\n          <figcaption className=\"measurement mt-2\">Central Oregon · schematic survey</figcaption>\n        </figure>\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/page.tsx",
+      "find": "import { ServiceMap } from '../components/art/field';\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "components/plates.tsx",
+      "find": "Deschutes County · Oregon",
+      "format": "jsxText",
+      "replace": "Botanical field notes"
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "components/plates.tsx",
+      "find": "Hand-coloured engraving of a high desert garden: basalt terraces, a flagstone path, aspens and flowering natives beneath Pilot Butte and the Three Sisters",
+      "format": "jsxText",
+      "replace": "Hand-coloured engraving of a garden with basalt terraces, a flagstone path, aspens and flowering plants"
+    },
+    {
+      "whenChanged": [
+        "address"
+      ],
+      "file": "components/studio.tsx",
+      "find": "Near the foot of Pilot Butte. Stone yard visits are by appointment.",
+      "format": "jsxText",
+      "replace": "Stone yard visits are by appointment."
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/projects/page.tsx",
+      "find": "Explore high-desert yard transformations around Bend, with before-and-after plates, project sizes, services and plants.",
+      "replace": "Browse sample garden transformations with before-and-after plates, project sizes, services and plants."
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/projects/page.tsx",
+      "find": "From eroding slopes to bare builder’s fill, see what changed on Central Oregon properties and what it took to build each garden.",
+      "format": "jsxText",
+      "replace": "From eroding slopes to bare builder’s fill, see what changed in these sample gardens and what it took to build each one."
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/services/page.tsx",
+      "find": " and drip irrigation in Central Oregon.",
+      "replace": " and drip irrigation."
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/plants/page.tsx",
+      "find": "Browse water-wise plants for Central Oregon. Filter the studio’s high-desert palette by sun, water needs and Oregon native status.",
+      "replace": "Browse water-wise specimen plants and filter the collection by sun, water needs and native status."
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/plants/page.tsx",
+      "find": "Find grasses, flowering perennials and shrubs suited to the high desert. Use the specimen tags to tell us what you’d like to see in your own garden.",
+      "format": "jsxText",
+      "replace": "Explore a sample collection of grasses, flowering perennials and shrubs. Use the specimen tags to tell us what you’d like to see in your own garden."
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/plants/page.tsx",
+      "find": "    <section className=\"border-y border-line bg-sunk\">\n      <div className=\"wrap section-space grid items-center gap-4 md:grid-cols-[1fr_1.1fr] lg:gap-12\">\n        <div>\n          <PlateHeading edition=\"Seasonal field notes\">Planting seasons in Bend</PlateHeading>\n          <p className=\"max-w-xl text-muted\">April–June and September–October are our best planting windows. Cooler days give roots time to settle before summer heat or frozen ground.</p>\n        </div>\n        <MonthStrip active={[4,5,6,9,10]} calendar />\n      </div>\n    </section>\n",
+      "replace": ""
+    },
+    {
+      "whenChanged": [
+        "address",
+        "serviceArea"
+      ],
+      "file": "app/plants/page.tsx",
+      "find": "import { ClosingPlate, PlateHeading } from '../../components/plates';\nimport { MonthStrip, PlantTag }",
+      "replace": "import { ClosingPlate } from '../../components/plates';\nimport { PlantTag }"
+    },
+    {
+      "whenChanged": [
+        "name",
+        "description",
+        "headline",
+        "introduction",
+        "email",
+        "phone",
+        "serviceArea",
+        "address",
+        "hours",
+        "timeZone"
+      ],
+      "file": "components/site-footer.tsx",
+      "find": " · Fictitious studio for the Jamstacks gallery",
+      "replace": ""
+    }
+  ]
+}
